@@ -366,9 +366,17 @@
         <h2 class="section-title reveal">Live Shopify &amp; E-commerce Projects</h2>
         <p class="section-lead reveal">A selection of storefronts spanning wellness, fashion, food, and lifestyle brands - each built with a focus on performance, responsive design, and conversion-driven UX.</p>
       </div>
-      <div class="projects-hud" aria-hidden="true">
-        <span class="hud-count"><span id="hudCurrent">01</span> / <span id="hudTotal">12</span></span>
-        <span class="hud-bar"><span id="hudFill"></span></span>
+      <div class="projects-hud">
+        <span class="hud-count" aria-hidden="true"><span id="hudCurrent">01</span> / <span id="hudTotal">12</span></span>
+        <span class="hud-bar" aria-hidden="true"><span id="hudFill"></span></span>
+        <div class="hud-nav">
+          <button class="hud-btn" id="projPrev" type="button" aria-label="Previous project">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <button class="hud-btn" id="projNext" type="button" aria-label="Next project">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
       </div>
     </div>
 

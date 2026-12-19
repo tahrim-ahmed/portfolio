@@ -1029,6 +1029,22 @@ html:not(.gsap) .timeline-progress { display: none; }
   margin-bottom: 44px;
   flex-shrink: 0;
 }
+.hud-nav { display: none; gap: 10px; }
+.hud-btn {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: border-color var(--transition), color var(--transition), opacity var(--transition);
+  -webkit-tap-highlight-color: transparent;
+}
+.hud-btn svg { width: 20px; height: 20px; }
+.hud-btn:hover { border-color: var(--accent); color: var(--accent); }
+.hud-btn:disabled { opacity: 0.35; cursor: default; }
 .hud-count { font-family: 'Sora', sans-serif; font-weight: 600; color: var(--text-faint); font-size: 0.95rem; }
 .hud-count #hudCurrent { color: var(--text); font-size: 1.6rem; }
 .hud-bar { width: 180px; height: 2px; background: var(--border); border-radius: 2px; overflow: hidden; }
@@ -1112,4 +1128,121 @@ html:not(.gsap) .timeline-progress { display: none; }
     transition-duration: 0.001ms !important;
   }
   .reveal { opacity: 1; transform: none; }
+}
+
+/* ============================================
+   Projects: swipe carousel (tablet / mobile / short screens)
+   ============================================ */
+.projects-section.is-carousel .projects-head { align-items: flex-end; }
+.projects-section.is-carousel .section-lead { margin-bottom: 28px; }
+.projects-section.is-carousel .projects-hud {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 28px;
+  flex-shrink: 0;
+}
+.projects-section.is-carousel .hud-nav { display: flex; }
+.projects-section.is-carousel .projects-track-wrap { max-width: none; padding: 0; }
+.projects-section.is-carousel .project-grid {
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 8px max(24px, calc(50% - var(--container) / 2 + 24px)) 24px;
+  scroll-padding-inline: max(24px, calc(50% - var(--container) / 2 + 24px));
+}
+.projects-section.is-carousel .project-grid::-webkit-scrollbar { display: none; }
+.projects-section.is-carousel .project-card {
+  flex: 0 0 min(84vw, 360px);
+  scroll-snap-align: start;
+}
+
+/* ============================================
+   Touch devices: no sticky hover states
+   ============================================ */
+@media (hover: none) {
+  .btn--primary:hover, .btn--outline:hover, .theme-toggle:hover,
+  .skill-card:hover, .project-card:hover { transform: none; }
+  .project-card:hover { box-shadow: none; border-color: var(--border); }
+  .project-card:hover .project-thumb img { transform: none; }
+  .chip:hover, .badge:hover { translate: none; }
+  .btn:active, .hud-btn:active, .theme-toggle:active { transform: scale(0.96); }
+  .project-card:active { border-color: rgba(108,140,255,0.35); }
+}
+
+/* ============================================
+   Mobile polish
+   ============================================ */
+@media (max-width: 760px) {
+  /* Cheaper background: the radial gradients are already soft, the blur is costly. */
+  .bg-glow { filter: none; }
+  .bg-glow--one { width: 380px; height: 380px; top: -140px; left: -160px; }
+  .bg-glow--two { width: 400px; height: 400px; right: -220px; }
+  .bg-grid { background-size: 40px 40px; }
+
+  /* Mobile menu: opaque panel with roomy tap targets */
+  .nav-links {
+    background: var(--bg);
+    gap: 4px;
+    padding: 12px 24px 24px;
+    box-shadow: 0 24px 40px -20px rgba(0,0,0,0.35);
+  }
+  .nav-links .nav-link { display: block; width: 100%; padding: 12px 0; font-size: 1.05rem; border-bottom: 1px solid var(--border-soft); }
+  .nav-links .nav-link:last-child { border-bottom: 0; }
+  .nav-toggle { width: 40px; height: 40px; align-items: center; justify-content: center; }
+  .nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  /* Hero */
+  .hero { padding: 56px 0 56px; }
+  .eyebrow { font-size: 0.8rem; padding: 8px 14px; border-radius: 14px; margin-bottom: 22px; line-height: 1.45; }
+  .hero-title { margin-bottom: 20px; }
+  .hero-sub { font-size: 1.02rem; margin-bottom: 30px; }
+  .hero-cta { gap: 12px; margin-bottom: 40px; }
+  .hero-cta .btn { flex: 1 1 140px; }
+  .hero-stats { padding-top: 28px; gap: 22px 16px; }
+  .stat-num { font-size: 1.55rem; }
+  .stat-label { font-size: 0.8rem; line-height: 1.35; }
+
+  /* Sections */
+  .section { padding: 72px 0; }
+  .section-title { margin-bottom: 16px; }
+  .section-lead { font-size: 1rem; }
+
+  /* About card: stack label over value */
+  .about-grid { gap: 36px; }
+  .about-card { padding: 24px; }
+  .about-card-row { flex-direction: column; gap: 2px; padding: 12px 0; }
+  .about-card-value { text-align: left; }
+  .about-badges { gap: 8px; }
+  .badge { padding: 6px 14px; font-size: 0.82rem; }
+
+  .skill-card { padding: 22px; }
+  .timeline-head h3 { font-size: 1.08rem; }
+  .timeline-card li { font-size: 0.92rem; }
+  .edu-card { padding: 22px; gap: 16px; align-items: flex-start; }
+  .edu-logo { width: 56px; height: 56px; }
+
+  /* Marquee + scrolling headline sized for phones */
+  .marquee--outline { padding: 10px 0; }
+  .marquee--outline span { font-size: 1.9rem; -webkit-text-stroke-width: 1.2px; padding: 0 14px; }
+  .marquee--outline i { font-size: 1.1rem; padding: 0 6px; }
+  .marquee--solid span { font-size: 0.85rem; padding: 0 14px; }
+  .scroll-text { padding: 40px 0 0; }
+
+  /* Projects carousel header on phones */
+  .projects-section.is-carousel .projects-hud { justify-content: space-between; margin-bottom: 20px; }
+  .projects-section.is-carousel .hud-bar { flex: 1; width: auto; }
+  .projects-section.is-carousel .project-thumb { height: 200px; }
+
+  /* Back-to-top: smaller and out of the reading column */
+  .back-to-top { width: 42px; height: 42px; right: 14px; bottom: 14px; box-shadow: var(--shadow-card); }
+
+  .contact-panel { border-radius: 20px; }
+  .social-row { gap: 22px; }
 }
