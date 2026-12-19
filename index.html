@@ -12,6 +12,9 @@
       : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
     document.documentElement.setAttribute('data-theme', theme);
   } catch (e) {}
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('js');
+  }
 })();
 </script>
 <title>Tahrim Ahmed Miad - Frontend & Shopify Developer</title>
@@ -23,6 +26,18 @@
 <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
+
+<!-- Intro preloader (only shown when JS animations are enabled) -->
+<div class="preloader" id="preloader" aria-hidden="true">
+  <div class="preloader-inner">
+    <span class="preloader-brand"><span class="preloader-char">T</span><span class="preloader-char">A</span><span class="preloader-char brand-dot">.</span></span>
+    <div class="preloader-bar"><span id="preloaderFill"></span></div>
+  </div>
+</div>
+
+<!-- Scroll progress + cursor spotlight -->
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+<div class="spotlight" id="spotlight" aria-hidden="true"></div>
 
 <!-- Background decor -->
 <div class="bg-glow bg-glow--one" aria-hidden="true"></div>
@@ -64,6 +79,15 @@
 <main>
   <!-- ===== Hero ===== -->
   <section class="hero" id="hero">
+    <div class="hero-visual" aria-hidden="true">
+      <div class="hero-blob"></div>
+      <div class="hero-ring hero-ring--one"></div>
+      <div class="hero-ring hero-ring--two"></div>
+      <span class="float-tag float-tag--one" data-depth="1.2">&lt;React /&gt;</span>
+      <span class="float-tag float-tag--two" data-depth="0.8">{% liquid %}</span>
+      <span class="float-tag float-tag--three" data-depth="1.6">TypeScript</span>
+      <span class="float-tag float-tag--four" data-depth="1">GraphQL</span>
+    </div>
     <div class="container hero-inner">
       <p class="eyebrow reveal"><span class="dot-live"></span> Available for new opportunities · Remote, Worldwide</p>
       <h1 class="hero-title reveal">
@@ -100,7 +124,27 @@
         </div>
       </div>
     </div>
+    <a href="#about" class="scroll-indicator" aria-label="Scroll to About section">
+      <span class="scroll-mouse"><span class="scroll-wheel"></span></span>
+      <span class="scroll-label">Scroll</span>
+    </a>
   </section>
+
+  <!-- ===== Marquee band ===== -->
+  <div class="marquee-band" aria-hidden="true">
+    <div class="marquee marquee--outline">
+      <div class="marquee-track">
+        <span>Shopify</span><i>✦</i><span>React</span><i>✦</i><span>TypeScript</span><i>✦</i><span>Liquid</span><i>✦</i><span>GraphQL</span><i>✦</i><span>Performance</span><i>✦</i>
+        <span>Shopify</span><i>✦</i><span>React</span><i>✦</i><span>TypeScript</span><i>✦</i><span>Liquid</span><i>✦</i><span>GraphQL</span><i>✦</i><span>Performance</span><i>✦</i>
+      </div>
+    </div>
+    <div class="marquee marquee--solid marquee--reverse">
+      <div class="marquee-track">
+        <span>Fast storefronts</span><i>●</i><span>Pixel-perfect UI</span><i>●</i><span>Conversion-driven UX</span><i>●</i><span>Accessible by default</span><i>●</i><span>Clean, scalable code</span><i>●</i>
+        <span>Fast storefronts</span><i>●</i><span>Pixel-perfect UI</span><i>●</i><span>Conversion-driven UX</span><i>●</i><span>Accessible by default</span><i>●</i><span>Clean, scalable code</span><i>●</i>
+      </div>
+    </div>
+  </div>
 
   <!-- ===== About ===== -->
   <section class="section" id="about">
@@ -241,6 +285,7 @@
       <h2 class="section-title reveal">Work Experience</h2>
 
       <div class="timeline">
+        <div class="timeline-progress" aria-hidden="true"></div>
         <div class="timeline-item reveal">
           <div class="timeline-dot"></div>
           <div class="timeline-card">
@@ -313,12 +358,21 @@
   </section>
 
   <!-- ===== Projects ===== -->
-  <section class="section section--alt" id="projects">
-    <div class="container">
-      <p class="section-tag reveal">Selected Work</p>
-      <h2 class="section-title reveal">Live Shopify &amp; E-commerce Projects</h2>
-      <p class="section-lead reveal">A selection of storefronts spanning wellness, fashion, food, and lifestyle brands - each built with a focus on performance, responsive design, and conversion-driven UX.</p>
+  <section class="section section--alt projects-section" id="projects">
+    <div class="projects-pin">
+    <div class="container projects-head">
+      <div>
+        <p class="section-tag reveal">Selected Work</p>
+        <h2 class="section-title reveal">Live Shopify &amp; E-commerce Projects</h2>
+        <p class="section-lead reveal">A selection of storefronts spanning wellness, fashion, food, and lifestyle brands - each built with a focus on performance, responsive design, and conversion-driven UX.</p>
+      </div>
+      <div class="projects-hud" aria-hidden="true">
+        <span class="hud-count"><span id="hudCurrent">01</span> / <span id="hudTotal">12</span></span>
+        <span class="hud-bar"><span id="hudFill"></span></span>
+      </div>
+    </div>
 
+    <div class="projects-track-wrap">
       <div class="project-grid">
 
         <article class="project-card reveal">
@@ -491,6 +545,7 @@
 
       </div>
     </div>
+    </div>
   </section>
 
   <!-- ===== Education ===== -->
@@ -519,6 +574,11 @@
       </div>
     </div>
   </section>
+
+  <!-- ===== Scrolling headline ===== -->
+  <div class="scroll-text" aria-hidden="true">
+    <div class="scroll-text-line">Let's build something great <i>✦</i> Let's build something great <i>✦</i> Let's build something great <i>✦</i></div>
+  </div>
 
   <!-- ===== Contact ===== -->
   <section class="section section--alt" id="contact">
@@ -555,6 +615,9 @@
 
 <a href="#top" class="back-to-top" id="backToTop" aria-label="Back to top">↑</a>
 
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
 <script src="dist/index.js"></script>
 </body>
 </html>
